@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scam Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="title">
+      <h1>Scam Shield</h1>
+      <div class="sub">Warns you before a scam website tricks you</div>
+    </div>
+    <label class="switch" title="Protection on/off"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+
+  <main>
+    <div id="lockBox" class="lock" hidden>
+      <div>🔒 Settings are locked by your family helper.</div>
+      <div class="pin-row">
+        <input id="lockPin" type="password" inputmode="numeric" placeholder="PIN">
+        <button id="lockOk" class="primary small">Unlock</button>
+      </div>
+      <div id="lockErr" class="err"></div>
+    </div>
+
+    <div id="status" class="status on">
+      <div class="big" id="statusText">🛡 You're protected</div>
+      <div class="small" id="countText">No scams found yet.</div>
+    </div>
+
+    <section id="trustedSec" hidden>
+      <h2>Sites you said are safe</h2>
+      <div id="trustedList" class="list"></div>
+    </section>
+
+    <section class="pro">
+      <div class="pro-head"><b>⭐ Pro – for families</b><span id="proBadge" class="badge" hidden>Unlocked</span></div>
+      <div id="proLocked">
+        <ul class="pro-list">
+          <li>🔒 Family Lock: a PIN is needed to ignore a warning or turn Scam Shield off</li>
+          <li>📞 Your phone number on every warning: "Call Sarah first"</li>
+          <li>🚫 Strict mode: block look-alike sites instead of just warning</li>
+          <li>📋 See every scam that was stopped</li>
+        </ul>
+        <button id="buyPro" class="primary wide">Unlock Pro – $2.99 once</button>
+        <p class="note">One payment. No subscription. Yours forever.</p>
+        <button id="restorePro" class="link">Already paid? Restore it</button>
+      </div>
+      <div id="proOn" hidden>
+        <h2>Family helper on the warning</h2>
+        <input id="contactName" placeholder="Name, e.g. Sarah" maxlength="30">
+        <input id="contactPhone" placeholder="Phone, e.g. 555-123-4567" maxlength="30">
+        <h2>Family Lock</h2>
+        <div class="pin-row">
+          <input id="newPin" type="password" inputmode="numeric" placeholder="New PIN (4+ numbers)" maxlength="12">
+          <button id="savePin" class="soft small">Set PIN</button>
+        </div>
+        <div id="pinMsg" class="hint"></div>
+        <label class="check"><input type="checkbox" id="strict"> Strict mode (block look-alike sites)</label>
+        <button id="saveFamily" class="primary wide">Save</button>
+        <div id="saveMsg" class="hint"></div>
+        <h2>Scams stopped</h2>
+        <div id="history" class="list"></div>
+      </div>
+    </section>
+
+    <section class="support">
+      <h2>Support Scam Shield</h2>
+      <div class="support-buttons">
+        <button class="sup" data-url="https://buymeacoffee.com/skydev1975n">☕ Buy me a coffee</button>
+        <button class="sup" data-url="https://square.link/u/V0XEInQx">💳 Donate by card</button>
+      </div>
+      <div class="btc-row">
+        <code id="btcAddress">3KTYCLkBbWiJEiszsNtQheNNH8Gmxtk2LE</code>
+        <button id="copyBtc" class="soft small">Copy</button>
+      </div>
+      <div class="links">
+        <button class="link" data-url="https://github.com/skydev1975-coder/Scam_Shield/issues">💡 Report a scam or a false alarm</button>
+      </div>
+      <p class="foot">Everything is checked on this computer. Nothing is sent anywhere. · <span id="ver"></span></p>
+    </section>
+  </main>
+
+  <script src="ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
