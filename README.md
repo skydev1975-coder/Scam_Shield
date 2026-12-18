@@ -1,5 +1,7 @@
 # Scam Shield
 
+<a href="https://antiripple.github.io/apps/scam-shield.html"><img src="docs/cover.jpg" alt="Scam Shield" width="100%"></a>
+
 **Big, clear warnings before a scam website tricks you or someone you love.**
 
 Scam Shield is a browser extension made for parents and grandparents. When a page looks like a scam, it covers the page with a plain warning and a big **Close this page** button.
