@@ -2,6 +2,8 @@
 
 <a href="https://antiripple.github.io/apps/scam-shield.html"><img src="docs/cover.jpg" alt="Scam Shield" width="100%"></a>
 
+**[🦊 Add to Firefox](https://addons.mozilla.org/addon/scam-shield/)** · **[⬇ Download zip for Chrome, Edge, Brave, Opera](https://github.com/skydev1975-coder/Scam_Shield/releases/latest)**
+
 **Big, clear warnings before a scam website tricks you or someone you love.**
 
 Scam Shield is a browser extension made for parents and grandparents. When a page looks like a scam, it covers the page with a plain warning and a big **Close this page** button.
@@ -37,16 +39,14 @@ Set it up on Mom's or Dad's computer in a minute: click the shield, **Unlock Pro
 
 ## Install
 
-Scam Shield is being submitted to the Chrome Web Store and Firefox Add-ons. Until it's approved:
+**Firefox**
 
-**Chrome, Edge, Opera, Brave, Vivaldi**
+Get it from [Firefox Add-ons](https://addons.mozilla.org/addon/scam-shield/). One click, and it updates by itself.
+
+**Chrome, Edge, Opera, Brave, Vivaldi** (Chrome Web Store version coming soon)
 1. Download and unzip the latest release.
 2. Open `chrome://extensions` (Edge: `edge://extensions`).
 3. Turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
-
-**Firefox**
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and pick `manifest.json` in the unzipped folder.
 
 ## A false alarm?
 
