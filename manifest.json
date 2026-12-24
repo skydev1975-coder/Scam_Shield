@@ -18,6 +18,7 @@
     { "matches": ["https://extensionpay.com/*"], "js": ["ExtPay.js"], "run_at": "document_start" }
   ],
   "browser_specific_settings": {
+    "gecko_android": { "strict_min_version": "142.0" },
     "gecko": {
       "id": "scamshield@antiripple",
       "strict_min_version": "142.0",
