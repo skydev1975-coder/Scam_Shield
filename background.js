@@ -6,8 +6,15 @@ if (typeof ExtPay === "undefined" && typeof importScripts === "function") import
 const EXTPAY_ID = "scam-shield";   // must match the extension id on extensionpay.com
 const extpay = ExtPay(EXTPAY_ID);
 extpay.startBackground();
+// Developer unlock: Pro is on when this copy is loaded unpacked (Chrome "Load unpacked",
+// Firefox about:debugging "Load Temporary Add-on"). Store installs always report
+// installType "normal", so this never unlocks a published copy.
+const isDevInstall = () => new Promise(res => {
+  try { chrome.management.getSelf(i => res(!!i && i.installType === "development")); } catch (e) { res(false); }
+});
 extpay.onPaid.addListener(() => chrome.storage.local.set({ proPaid: true }));
 async function refreshPro() {
+  if (await isDevInstall()) { await chrome.storage.local.set({ proPaid: true }); return; }
   try {
     const user = await ExtPay(EXTPAY_ID).getUser();
     await chrome.storage.local.set({ proPaid: !!user.paid });
