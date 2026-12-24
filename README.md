@@ -75,3 +75,5 @@ Every check runs on your own computer. Pages you visit are never sent anywhere. 
 
 ## License
 MIT · Made by skyDev · [Anti Ripple](https://antiripple.github.io)
+
+**[Get more apps on App Hub](https://antiripple.github.io/hub/)**
