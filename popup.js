@@ -85,10 +85,16 @@
   });
 
   // ---------- Pro (one-time unlock through ExtensionPay) ----------
+  // Developer unlock: Pro is on when this copy is loaded unpacked (Chrome "Load unpacked",
+  // Firefox about:debugging "Load Temporary Add-on"). Store installs always report
+  // installType "normal", so this never unlocks a published copy.
+  const isDevInstall = () => new Promise(res => {
+    try { chrome.management.getSelf(i => res(!!i && i.installType === "development")); } catch (e) { res(false); }
+  });
   let extpay = null;
   try { extpay = ExtPay(EXTPAY_ID); } catch (e) { /* payments unavailable */ }
   if (extpay) {
-    extpay.getUser().then(user => chrome.storage.local.set({ proPaid: !!user.paid })).catch(() => {});
+    extpay.getUser().then(async user => chrome.storage.local.set({ proPaid: !!user.paid || await isDevInstall() })).catch(() => {});
   }
 
 // Open ExtensionPay. If it can't be reached, say so on the button instead of doing nothing.
